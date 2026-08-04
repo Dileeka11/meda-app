@@ -1,0 +1,12 @@
+# MEDA Virtual Pressure Sensor -- backend dependencies
+# scikit-learn is pinned to the exact version the model was trained/serialised
+# with (1.6.1). Loading the joblib bundle with a different version may fail or
+# silently change predictions.
+scikit-learn==1.6.1
+joblib>=1.3
+numpy>=1.26,<3
+pandas>=2.0
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pyarrow>=14.0

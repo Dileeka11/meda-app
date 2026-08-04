@@ -1,0 +1,15 @@
+{
+  "name": "meda-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MEDA Virtual Pressure Sensor -- runs the FastAPI backend and the Vite frontend together.",
+  "scripts": {
+    "dev": "concurrently --kill-others --names \"backend,frontend\" --prefix-colors \"cyan,magenta\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "cd backend && venv\\Scripts\\python.exe -m uvicorn main:app --reload --port 8010",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
